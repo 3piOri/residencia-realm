@@ -11,9 +11,9 @@ const PROPERTIES = [
     specs: {
       land: "360 m²",
       construction: "310 m²",
-      bedrooms: "4 Recámaras",
-      bathrooms: "4.5 Baños",
-      parking: "3 Autos Techados"
+      bedrooms: "3 Recámaras",
+      bathrooms: "3.5 Baños",
+      parking: "2 Autos Techados"
     },
     description: [
       "Ubicada en una de las zonas con mayor conectividad y plusvalía del norte de Mérida, esta residencia combina volúmenes limpios, piedra natural de la región y amplios ventanales que integran el interior con la terraza y la piscina.",
@@ -21,11 +21,11 @@ const PROPERTIES = [
     ],
     highlights: [
       "Sala y comedor a doble altura con vista al jardín",
-      "Cocina integral equipada con isla de granito y alacena oculta",
+      "Cocina integral equipada con isla de granito y alacena",
       "Recámara principal en planta baja con clóset vestidor y baño completo",
       "Piscina con acabado chukum, cascada y terraza techada con barra",
-      "Cuarto de servicio con baño independiente y área de lavado",
-      "Preparación para paneles solares, aires acondicionados y sistema de riego"
+      "Área de lavado techada",
+      "Aires acondicionados y sistema de riego"
     ],
     gallery: [
       {
