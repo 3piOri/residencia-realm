@@ -23,7 +23,6 @@ const PROPERTIES = [
       "Sala y comedor a doble altura con vista al jardín",
       "Cocina integral equipada con isla de granito y alacena",
       "Recámara principal en planta baja con clóset vestidor y baño completo",
-      "Piscina con acabado chukum, cascada y terraza techada con barra",
       "Área de lavado techada",
       "Aires acondicionados y sistema de riego"
     ],
