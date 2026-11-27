@@ -190,12 +190,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (typeof visualTourVideo.play !== "function") return;
 
-    const playback = visualTourVideo.play();
-    if (playback && typeof playback.catch === "function") {
-      playback.catch(() => {
-        visualTourVideo.autoplay = false;
-        visualTourVideo.controls = true;
-      });
+    try {
+      const playback = visualTourVideo.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {
+          visualTourVideo.autoplay = false;
+          visualTourVideo.controls = true;
+        });
+      }
+    } catch {
+      visualTourVideo.controls = true;
     }
   };
 
