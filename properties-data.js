@@ -21,28 +21,36 @@ const PROPERTIES = [
     ],
     highlights: [
       "Sala y comedor a doble altura con vista al jardín",
-      "Cocina integral equipada con isla de granito y alacena",
+      "Cocina integral equipada con meseta de granito y alacena",
       "Recámara principal en planta baja con clóset vestidor y baño completo",
       "Área de lavado techada",
       "Aires acondicionados y sistema de riego"
     ],
     gallery: [
       {
-        url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+        url: "fachada.png",
         caption: "Fachada principal y acceso vehicular techado"
+      },
+            {
+        url: "fach-lateral.png",
+        caption: "Fachada lateral"
       },
       {
         url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
         caption: "Estancia principal con ventanales de piso a techo"
       },
       {
-        url: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        caption: "Cocina abierta con acabados en madera y piedra natural"
+        url: "cocina.png",
+        caption: "Cocina abierta con acabados en madera y barra de granito"
       },
       {
         url: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80",
         caption: "Terraza posterior, jardín y área de piscina"
-      }
+      },
+      {
+        urls: ["bañoA1.png", "bañoA2.png"],
+        caption: "Vistas del baño, recamara A"
+      },
     ]
   }
 ];

@@ -94,15 +94,53 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="section-eyebrow">Recorrido Visual</span>
           <h2 class="section-title">Espacios interiores y exteriores</h2>
         </div>
+        <div class="gallery-video reveal">
+          <video
+            id="visual-tour-video"
+            data-src="video1.mp4"
+            aria-label="Recorrido visual de la residencia"
+            controls
+            muted
+            playsinline
+            preload="none"
+          >
+            Tu navegador no puede reproducir este video.
+          </video>
+        </div>
         <div class="gallery-grid">
           ${property.gallery
             .map(
-              (img) => `
-            <figure class="gallery-card reveal" data-full="${img.url}" data-caption="${img.caption}">
-              <img src="${img.url}" alt="${img.caption}" loading="lazy" />
-              <figcaption class="gallery-caption">${img.caption}</figcaption>
-            </figure>
-          `
+              (img) => {
+                if (img.urls) {
+                  return `
+                    <figure class="gallery-card gallery-card-pair reveal">
+                      ${img.urls
+                        .map(
+                          (url, index) => `
+                            <button
+                              class="gallery-image-trigger"
+                              type="button"
+                              data-full="${url}"
+                              data-caption="${img.caption} (${index + 1})"
+                              aria-label="Ampliar ${img.caption}, imagen ${index + 1}"
+                            >
+                              <img src="${url}" alt="${img.caption}, imagen ${index + 1}" loading="lazy" />
+                            </button>
+                          `
+                        )
+                        .join("")}
+                      <figcaption class="gallery-caption">${img.caption}</figcaption>
+                    </figure>
+                  `;
+                }
+
+                return `
+                  <figure class="gallery-card reveal" data-full="${img.url}" data-caption="${img.caption}">
+                    <img src="${img.url}" alt="${img.caption}" loading="lazy" />
+                    <figcaption class="gallery-caption">${img.caption}</figcaption>
+                  </figure>
+                `;
+              }
             )
             .join("")}
         </div>
@@ -144,20 +182,54 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Animación de aparición progresiva (Scroll Reveal)
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14 }
-  );
+  // Animación de aparición progresiva (Scroll Reveal) y carga del video
+  const revealElements = document.querySelectorAll(".reveal");
+  const visualTourVideo = document.getElementById("visual-tour-video");
+  const startVisualTourVideo = () => {
+    visualTourVideo.src = visualTourVideo.dataset.src;
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    if (typeof visualTourVideo.play !== "function") return;
+
+    const playback = visualTourVideo.play();
+    if (playback && typeof playback.catch === "function") {
+      playback.catch(() => {
+        visualTourVideo.autoplay = false;
+        visualTourVideo.controls = true;
+      });
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    const videoObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startVisualTourVideo();
+            observer.unobserve(visualTourVideo);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    videoObserver.observe(visualTourVideo);
+  } else {
+    revealElements.forEach((el) => el.classList.add("visible"));
+    startVisualTourVideo();
+  }
 
   // Lightbox para ampliar fotografías
   const lightbox = document.getElementById("lightbox");
@@ -165,15 +237,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
 
-  document.querySelectorAll(".gallery-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      lightboxImg.src = card.dataset.full;
-      lightboxImg.alt = card.dataset.caption;
-      lightboxCaption.textContent = card.dataset.caption;
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
+  const openLightbox = (image) => {
+    lightboxImg.src = image.dataset.full;
+    lightboxImg.alt = image.dataset.caption;
+    lightboxCaption.textContent = image.dataset.caption;
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  };
+
+  document
+    .querySelectorAll(".gallery-card:not(.gallery-card-pair), .gallery-image-trigger")
+    .forEach((image) => {
+      image.addEventListener("click", () => {
+        openLightbox(image);
+      });
     });
-  });
 
   const closeLightbox = () => {
     lightbox.classList.remove("open");
